@@ -1,0 +1,12 @@
+{
+  "name": "mock-unraid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs 4100"
+  },
+  "dependencies": {
+    "graphql": "^16",
+    "@escape.tech/graphql-armor": "^3"
+  }
+}
