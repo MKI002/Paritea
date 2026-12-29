@@ -21,6 +21,18 @@ node server.mjs 4100 &      # 4100 is the current API, 4101 an older one
 cd .. && ./gradlew testDebugUnitTest
 ```
 
+## Releases
+
+1. Raise `appVersion` in `app/build.gradle.kts` and add a section for it to `CHANGELOG.md`.
+2. Merge that to `main`. GitHub builds, tests, signs and publishes the APK.
+
+The signing key lives in two repository secrets and never in the code: `ANDROID_KEYSTORE` (the key file,
+base64-encoded) and `ANDROID_KEYSTORE_PASSWORD`. Pull requests never get to see them. A key other than the
+one behind 0.1.0 is refused, because phones would refuse the update too.
+
+To check the secrets, open **Actions → build → Run workflow**. If the version is already released, the
+run only signs a test copy and publishes nothing.
+
 ## Where things are
 
 | Path | What |
