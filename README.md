@@ -52,10 +52,10 @@
 
 <h2>Why it feels different</h2>
 
-<p><b>It fits your server.</b> No VMs? No VMs tab. Extra pools, a UPS or a second server show up by themselves.</p>
+<p><b>It fits your server.</b> No VMs? No VMs tab. Extra pools or a UPS show up by themselves, and you can add several servers.</p>
 <p><b>It can't be tapped by accident.</b> Stopping the array takes a long press, so a pocket can't do it.</p>
 <p><b>It lets disks sleep.</b> Paritea never asks for anything that would wake a spun-down disk.</p>
-<p><b>It talks to your server and nobody else.</b> No account, no cloud, no tracking.</p>
+<p><b>It stays between you and your server.</b> No account, no cloud, no tracking.</p>
 
 </div>
 
