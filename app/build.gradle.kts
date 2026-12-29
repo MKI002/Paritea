@@ -5,7 +5,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// The signing key is not part of the source. Without it only debug builds work.
+// A new number here publishes a release once it is on main. CHANGELOG.md needs a section for it.
+val appVersion = "0.1.0"
+
+// The signing key is not part of the source. GitHub signs releases, see docs/build.md.
 val signing = rootProject.file("signing/signing.properties").takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
 
@@ -16,8 +19,9 @@ android {
         applicationId = "io.github.mki002.paritea"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // 0.1.0 went out as 1. From 0.1.1 on: 101, 0.2.0: 200, 1.0.0: 10000.
+        versionCode = appVersion.split(".").map(String::toInt).let { (a, b, c) -> a * 10_000 + b * 100 + c }
+        versionName = appVersion
     }
     if (signing != null) signingConfigs.create("release") {
         storeFile = rootProject.file("signing/unraid-app.jks")
